@@ -1,6 +1,6 @@
 "use client"
 
-import { List, Settings } from "lucide-react"
+import { LayoutDashboard, List, Settings } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
@@ -8,6 +8,13 @@ export default function SidebarComponent() {
     const pathname = usePathname()
 
     const menuItem = [
+        {
+            name: "Dashboard",
+            href: "/dashboard",
+            icon: LayoutDashboard
+
+
+        },
         {
             name: "Board",
             href: "/dashboard/board-trello",
@@ -55,25 +62,23 @@ export default function SidebarComponent() {
             <nav className="flex-1 px-4 py-6 overflow-y-auto">
                 <ul className="space-y-1.5">
                     {menuItem.map((item, index) => {
-                        const isActive = pathname === item.href || pathname?.startsWith(item.href + "/")
+                        const isActive = pathname === item.href || pathname?.startsWith(item.href + "/dashboard/")
                         const Icon = item.icon
 
                         return (
                             <li key={index}>
                                 <Link
                                     href={item.href}
-                                    className={`group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
-                                        isActive
-                                            ? "bg-slate-900 text-white shadow-sm hover:bg-slate-800"
-                                            : "text-slate-600 hover:text-slate-900 hover:bg-slate-100 active:bg-slate-200"
-                                    }`}
+                                    className={`group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${isActive
+                                        ? "bg-slate-900 text-white shadow-sm hover:bg-slate-800"
+                                        : "text-slate-600 hover:text-slate-900 hover:bg-slate-100 active:bg-slate-200"
+                                        }`}
                                 >
                                     <Icon
-                                        className={`w-5 h-5 transition-transform duration-200 group-hover:scale-110 ${
-                                            isActive
-                                                ? "text-white"
-                                                : "text-slate-500 group-hover:text-slate-900"
-                                        }`}
+                                        className={`w-5 h-5 transition-transform duration-200 group-hover:scale-110 ${isActive
+                                            ? "text-white"
+                                            : "text-slate-500 group-hover:text-slate-900"
+                                            }`}
                                     />
                                     <span>{item.name}</span>
                                 </Link>
@@ -84,4 +89,4 @@ export default function SidebarComponent() {
             </nav>
         </aside>
     )
-}
+}

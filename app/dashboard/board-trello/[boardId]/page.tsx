@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { auth } from "@/app/api/auth/[...nextauth]/route";
 import { redirect, notFound } from "next/navigation";
 import SyncBoardButton from "@/components/SyncBoardButton";
+import { differenceInDays, subDays } from "date-fns";
 
 export default async function BoardDetailPage({ params }: { params: Promise<{ boardId: string }> }) {
     const boardId = await params
@@ -24,6 +25,8 @@ export default async function BoardDetailPage({ params }: { params: Promise<{ bo
     })
 
     if (!board) notFound()
+
+    const sevenDaysAgo = subDays(new Date(), 7);
 
     return (
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
