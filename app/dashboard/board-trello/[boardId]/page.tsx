@@ -1,10 +1,14 @@
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/app/api/auth/[...nextauth]/route";
 import { redirect, notFound } from "next/navigation";
+import { connection } from "next/server";
 import SyncBoardButton from "@/components/SyncBoardButton";
 import { differenceInDays, subDays } from "date-fns";
 
+export const instant = false;
+
 export default async function BoardDetailPage({ params }: { params: Promise<{ boardId: string }> }) {
+    await connection();
     const boardId = await params
     const session = await auth()
     if (!session?.user?.id) {

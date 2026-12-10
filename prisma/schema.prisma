@@ -67,7 +67,7 @@ model BoardConfig {
   board      Board    @relation(fields: [boardId], references: [id], onDelete: Cascade)
   userId     String
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  starListId String? //list "In Progress"
+  startListId String? //list "In Progress"
   doneListId String? //list "Done"
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt

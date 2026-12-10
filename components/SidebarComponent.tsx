@@ -62,7 +62,10 @@ export default function SidebarComponent() {
             <nav className="flex-1 px-4 py-6 overflow-y-auto">
                 <ul className="space-y-1.5">
                     {menuItem.map((item, index) => {
-                        const isActive = pathname === item.href || pathname?.startsWith(item.href + "/dashboard/")
+                        const isActive =
+                            item.href === "/dashboard"
+                                ? pathname === "/dashboard"
+                                : pathname === item.href || pathname?.startsWith(item.href + "/")
                         const Icon = item.icon
 
                         return (

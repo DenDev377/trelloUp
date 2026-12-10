@@ -74,7 +74,7 @@ export default async function syncBoardDetail(boardId: string) {
                     closed: card.closed,
                     due: card.due ? new Date(card.due) : null,
                     listId: card.idList,
-                    boardId: card.boardId,
+                    boardId: boardId,
                 }
             })
         }
